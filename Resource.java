@@ -1,27 +1,18 @@
-import java.util.ArrayList;
-import java.util.List;
-
 public class Resource {
 
     private String name;
     private int capacity;
     private int currentUsers;
 
-    private List<Service> services;
+    private double firstHourCost;
+    private double additionalHourCost;
 
-    public Resource(String name, int capacity) {
+    public Resource(String name, int capacity, double firstHourCost, double additionalHourCost) {
         this.name = name;
         this.capacity = capacity;
+        this.firstHourCost = firstHourCost;
+        this.additionalHourCost = additionalHourCost;
         this.currentUsers = 0;
-        services = new ArrayList<>();
-    }
-
-    public void addService(Service service) {
-        services.add(service);
-    }
-
-    public Service getService() {
-        return services.get(0);
     }
 
     public boolean isAvailable() {
@@ -48,5 +39,13 @@ public class Resource {
 
     public String getName() {
         return name;
+    }
+
+    public double getFirstHourCost() {
+        return firstHourCost;
+    }
+
+    public double getAdditionalHourCost() {
+        return additionalHourCost;
     }
 }

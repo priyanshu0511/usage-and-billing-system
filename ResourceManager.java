@@ -21,9 +21,7 @@ public class ResourceManager {
 
     public void startService(String userId, LocalTime startTime) {
 
-        Service service = resource.getService();
-
-        Usage usage = new Usage(userId, resource, service, startTime);
+        Usage usage = new Usage(userId, resource, startTime);
 
         activeUsage.put(userId, usage);
 

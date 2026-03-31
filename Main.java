@@ -6,7 +6,6 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-
         ResourceManager manager = new ResourceManager();
 
         System.out.println("Usage and Billing System");
@@ -25,15 +24,11 @@ public class Main {
 
         sc.nextLine();
 
-        Resource resource = new Resource(resourceName, capacity);
-
-        Service service = new Service("Hourly", firstHourCost, additionalCost);
-
-        resource.addService(service);
+        Resource resource = new Resource(resourceName, capacity, firstHourCost, additionalCost);
 
         manager.setResource(resource);
 
-        System.out.println("\nService Pricing:");
+        System.out.println("\nPricing:");
         System.out.println("First Hour Cost: INR " + firstHourCost);
         System.out.println("Additional Hour Cost: INR " + additionalCost + " per hour");
 
@@ -57,7 +52,7 @@ public class Main {
                 }
 
                 if (!manager.isResourceAvailable()) {
-                    System.out.println("Resource capacity full. Request rejected.");
+                    System.out.println("Resource capacity full.");
                     continue;
                 }
 
@@ -67,11 +62,10 @@ public class Main {
                 try {
 
                     LocalTime startTime = LocalTime.parse(time);
-
                     manager.startService(userId, startTime);
 
                 } catch (Exception e) {
-                    System.out.println("Invalid time format. Use HH:MM");
+                    System.out.println("Invalid time format.");
                 }
 
             }
@@ -82,7 +76,7 @@ public class Main {
                 String userId = sc.nextLine();
 
                 if (!manager.isUserActive(userId)) {
-                    System.out.println("No active usage found for this user.");
+                    System.out.println("No active usage found.");
                     continue;
                 }
 
@@ -92,20 +86,17 @@ public class Main {
                 try {
 
                     LocalTime endTime = LocalTime.parse(time);
-
                     manager.stopService(userId, endTime);
 
                 } catch (Exception e) {
-                    System.out.println("Invalid time format. Use HH:MM");
+                    System.out.println("Invalid time format.");
                 }
 
             }
 
             else {
-
                 System.out.println("Exiting...");
                 break;
-
             }
         }
 
